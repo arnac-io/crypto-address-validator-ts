@@ -16,6 +16,15 @@ Releases moved between npm names over time:
 | 0.5.20 – 0.5.25 | `@fordefi-public/crypto-address-validator-ts` |
 | 0.6.0 onward | `@fordefi/crypto-address-validator-ts` |
 
+## 0.6.2 — 2026-08-25
+
+### Fixed
+
+- **Bitcoin Cash testnet CashAddr with a `bchtest:` prefix now validates.** The checksum already used
+  HRP `bchtest` when `networkType` is `testnet`, but an explicit prefix other than `bitcoincash` was
+  rejected first, so `bchtest:q…` always failed. Prefixed addresses must now match the network
+  (`bitcoincash` on prod, `bchtest` on testnet); `networkType: 'both'` accepts either.
+
 ## 0.6.1 — 2026-08-20
 
 ### Fixed
