@@ -1,6 +1,6 @@
 {
     "name": "@fordefi/crypto-address-validator-ts",
-    "version": "0.6.1",
+    "version": "0.6.2",
     "description": "Fordefi's TypeScript crypto address validator for Bitcoin and other altcoins. Fork of crypto-address-validator-ts.",
     "keywords": [
         "typescript",

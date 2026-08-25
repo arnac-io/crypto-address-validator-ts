@@ -85,6 +85,9 @@ describe('validate', function () {
 
             valid('bitcoincash:qq4v32mtagxac29my6gwj6fd4tmqg8rysu23dax807', 'bch', null);
 
+            valid('bchtest:qpm2qsznhks23z7629mms6s4cwef74vcwvqcw003ap', 'bch', { networkType: 'testnet' });
+            valid('qpm2qsznhks23z7629mms6s4cwef74vcwvqcw003ap', 'bch', { networkType: 'testnet' });
+            valid('bchtest:qpm2qsznhks23z7629mms6s4cwef74vcwvqcw003ap', 'bch', { networkType: 'both' });
         });
 
         it('should return true for correct litecoin addresses', function () {
@@ -748,6 +751,8 @@ describe('validate', function () {
 
             // bch addresses
             invalid('bc1ql08eyrk03qytqc5pdp5fnwpfh0x3y3k2skauvd', 'bitcoincash', { networkType: 'both' });
+            invalid('bchtest:qpm2qsznhks23z7629mms6s4cwef74vcwvqcw003ap', 'bch', null);
+            invalid('bitcoincash:qq4v32mtagxac29my6gwj6fd4tmqg8rysu23dax807', 'bch', { networkType: 'testnet' });
         });
 
         it('should return false for incorrect litecoin addresses', function () {

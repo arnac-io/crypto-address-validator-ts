@@ -43,20 +43,36 @@ function verifyChecksum(prefix: string, payload: string) {
     return cashaddrPolymod(values) === 0n;
 }
 
+function cashaddrPrefixForNetwork(networkType: string) {
+    return networkType === 'testnet' ? 'bchtest' : 'bitcoincash';
+}
+
 function validateAddress(address: string, currency: Currency, opts: Options | null) {
     const networkType = opts?.networkType ?? ''
     const regexp = currency.regexp;
-    let prefix = 'bitcoincash';
-    let raw_address;
+    let prefix: string;
+    let raw_address: string;
 
     const res = address.split(':');
     if (res.length === 1) {
-        raw_address = address
-    } else {
-        if (res[0] !== 'bitcoincash') {
-            return false;
-        }
+        raw_address = address;
+        prefix = cashaddrPrefixForNetwork(networkType);
+    } else if (res.length === 2) {
+        const hrp = res[0].toLowerCase();
         raw_address = res[1];
+        if (networkType === 'both') {
+            if (hrp !== 'bitcoincash' && hrp !== 'bchtest') {
+                return false;
+            }
+            prefix = hrp;
+        } else {
+            prefix = cashaddrPrefixForNetwork(networkType);
+            if (hrp !== prefix) {
+                return false;
+            }
+        }
+    } else {
+        return false;
     }
 
     if (!regexp || !regexp.test(raw_address)) {
@@ -65,10 +81,6 @@ function validateAddress(address: string, currency: Currency, opts: Options | nu
 
     if (raw_address.toLowerCase() != raw_address && raw_address.toUpperCase() != raw_address) {
         return false;
-    }
-
-    if (networkType === 'testnet') {
-        prefix = 'bchtest';
     }
 
     // cashaddr is defined over the lowercase form; an all-uppercase address is equivalent
